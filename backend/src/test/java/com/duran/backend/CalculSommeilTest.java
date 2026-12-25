@@ -1,6 +1,7 @@
 package com.duran.backend;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -26,5 +27,21 @@ class CalculSommeilTest {
         Duration duree =  CalculSommeil.calculerDuree(coucher, lever);
 
         assertEquals(Duration.ofHours(7), duree);
+    }
+
+    @Test
+    void leverAvantCoucherEstRefuse() {
+        LocalDateTime coucher = LocalDateTime.of(2026, 12, 22, 23, 0);
+        LocalDateTime lever = LocalDateTime.of(2026, 12, 22, 7, 0);
+
+        assertThrows(IllegalArgumentException.class, () -> CalculSommeil.calculerDuree(coucher, lever));
+    }
+
+    @Test
+    void heuresIdentiquesRefusees(){
+        LocalDateTime coucher = LocalDateTime.of(2026, 12, 22, 23, 0);
+        LocalDateTime lever = LocalDateTime.of(2026, 12, 22, 23, 0);
+
+        assertThrows(IllegalArgumentException.class, () -> CalculSommeil.calculerDuree(coucher, lever));
     }
 }
