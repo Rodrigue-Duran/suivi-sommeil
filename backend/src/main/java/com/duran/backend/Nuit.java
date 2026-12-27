@@ -1,6 +1,7 @@
 package com.duran.backend;
 
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
@@ -23,4 +24,35 @@ public class Nuit {
 
     private LocalDateTime coucher;
     private LocalDateTime lever;
+
+    protected Nuit(){
+    }
+
+    public Nuit(Utilisateur utilisateur, LocalDateTime coucher, LocalDateTime lever){
+        this.utilisateur = utilisateur;
+        this.coucher = coucher;
+        this.lever = lever;
+    }
+
+    public Long getId(){
+        return  this.id;
+    }
+
+    public Utilisateur getUtilisateur() {
+        return this.utilisateur;
+    } 
+
+    public LocalDateTime getCoucher(){
+        return  this.coucher;
+    }
+
+    public LocalDateTime getLever(){
+        return  this.lever;
+    }
+
+    public Duration getDuree(){
+        return CalculSommeil.calculerDuree(coucher, lever);
+    }
+
+
 }

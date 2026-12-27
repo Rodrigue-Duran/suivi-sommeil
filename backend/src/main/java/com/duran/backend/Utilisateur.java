@@ -17,4 +17,29 @@ public class Utilisateur {
     private String pseudo;
     private LocalDate dateNaissance;
     private String motDePasseHache;
+
+    protected Utilisateur() {
+    }
+
+    public Utilisateur(String pseudo, LocalDate dateNaissance, String motDePasseHache) {
+        this.pseudo = pseudo;
+        this.dateNaissance = dateNaissance;
+        this.motDePasseHache = motDePasseHache;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getPseudo() {
+        return pseudo;
+    }
+
+    public LocalDate getDateNaissance() {
+        return dateNaissance;
+    }
+
+    public String getMotDePasseHache() {
+        return motDePasseHache;
+    }
 }
