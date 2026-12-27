@@ -29,6 +29,7 @@ public class Nuit {
     }
 
     public Nuit(Utilisateur utilisateur, LocalDateTime coucher, LocalDateTime lever){
+        CalculSommeil.calculerDuree(coucher, lever); // on verifit les regles d'integrites pour une nuit
         this.utilisateur = utilisateur;
         this.coucher = coucher;
         this.lever = lever;

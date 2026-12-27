@@ -44,4 +44,12 @@ class CalculSommeilTest {
 
         assertThrows(IllegalArgumentException.class, () -> CalculSommeil.calculerDuree(coucher, lever));
     }
+
+    @Test
+    void nuitDePlusDe24HeuresRefusee(){
+        LocalDateTime coucher = LocalDateTime.of(2026, 12, 21, 22, 0);
+        LocalDateTime lever = LocalDateTime.of(2026, 12, 22, 23, 0);
+
+        assertThrows(IllegalArgumentException.class, () -> CalculSommeil.calculerDuree(coucher, lever) );
+    }
 }
