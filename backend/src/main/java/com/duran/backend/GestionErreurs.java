@@ -1,7 +1,10 @@
 package com.duran.backend;
 
+import java.util.stream.Collectors;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -11,5 +14,13 @@ public class GestionErreurs {
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail saisieIncorrecte(IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail champsIncorrects(MethodArgumentNotValidException e) {
+        String messages = e.getBindingResult().getFieldErrors().stream()
+                .map(erreur -> erreur.getDefaultMessage())
+                .collect(Collectors.joining(". "));
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, messages);
     }
 }

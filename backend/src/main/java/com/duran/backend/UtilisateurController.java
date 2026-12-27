@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/utilisateurs")
 public class UtilisateurController {
@@ -19,7 +21,7 @@ public class UtilisateurController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProfilUtilisateur creerCompte(@RequestBody DonneesInscription requete) {
+    public ProfilUtilisateur creerCompte(@Valid @RequestBody DonneesInscription requete) {
         Utilisateur utilisateur = service.creerCompte(requete.pseudo(), requete.dateNaissance(), requete.motDePasse());
         return utilisateur.toProfil();
             
