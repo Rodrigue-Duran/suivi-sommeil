@@ -42,4 +42,8 @@ public class Utilisateur {
     public String getMotDePasseHache() {
         return motDePasseHache;
     }
+
+    public ProfilUtilisateur toProfil() {
+        return new ProfilUtilisateur(id, pseudo, dateNaissance);
+    }
 }
