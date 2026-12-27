@@ -75,5 +75,17 @@ class UtilisateurControllerTest {
                 .andExpect(jsonPath("$.detail").value("Ce pseudo est déjà utilisé pour un autre compte"));
 
     }
+
+
+    @Test
+    void motDePasseTropLongEnOctetsRefuse() throws Exception{
+
+        mockMvc.perform( post("/api/utilisateurs").contentType(MediaType.APPLICATION_JSON).content("""
+        {"pseudo":"testeur","dateNaissance":"2000-01-01","motDePasse":"%s"}"""
+                .formatted("é".repeat(40))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Le mot de passe est trop long, utilise moins de caractères spéciaux"));
+
+    }
 }
 

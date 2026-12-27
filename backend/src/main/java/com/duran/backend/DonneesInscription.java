@@ -1,7 +1,9 @@
 package com.duran.backend;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
@@ -21,6 +23,12 @@ public record DonneesInscription(
 
         @NotBlank(message = "Le mot de passe est obligatoire")
         @Size(min =8, max = 64, message = "Le mot de passe doit avoir entre 8 et 64 caractères")
-        String motDePasse) {
+        String motDePasse){
+
+
+        @AssertTrue(message = "Le mot de passe est trop long, utilise moins de caractères spéciaux")
+        public boolean isMotDePasseCompatibleBcrypt() {
+            return motDePasse == null || motDePasse.getBytes(StandardCharsets.UTF_8).length <= 72;
+        }
 }
 
