@@ -14,7 +14,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
-@Transactional
+@Transactional  // pour annuler les insertions faites dans la base de données apres les tests
 class NuitRepositoryTest {
 
     @Autowired

@@ -55,5 +55,25 @@ class UtilisateurControllerTest {
                 .andExpect(jsonPath("$.pseudo")
                         .value("testeur"));
     }
+
+    @Test
+    void pseudoDejaPrisRefuse() throws Exception{
+
+         mockMvc.perform(post("/api/utilisateurs")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"pseudo":"testeur","dateNaissance":"2005-01-01","motDePasse":"secret123"}
+                        """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.pseudo")
+                        .value("testeur"));
+
+        mockMvc.perform( post("/api/utilisateurs").contentType(MediaType.APPLICATION_JSON).content("""
+                {"pseudo":"testeur", "dateNaissance":"2002-02-02", "motDePasse":"noSecret123" }
+                """))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("Ce pseudo est déjà utilisé pour un autre compte"));
+
+    }
 }
 

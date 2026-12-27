@@ -51,6 +51,10 @@ public class Nuit {
         return  this.lever;
     }
 
+    /**
+     * 
+     * @return le nombre d'heures entre le coucher et le lever
+     */
     public Duration getDuree(){
         return CalculSommeil.calculerDuree(coucher, lever);
     }

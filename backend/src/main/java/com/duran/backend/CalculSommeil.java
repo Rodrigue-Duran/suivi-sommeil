@@ -16,4 +16,7 @@ public class CalculSommeil {
         }
         return duree;
     }
+    // ce code peut etre rendu plus modulaire en ajoutant deux methodes
+    // checkLeverAfterCoucher  et checkANightDurationIsLessThan24Hours
+    // une method checkIntegrityRules qui appelle les deux d'en haut
 }

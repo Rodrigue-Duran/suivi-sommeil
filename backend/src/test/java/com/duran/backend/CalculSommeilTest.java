@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class CalculSommeilTest {
 
     @Test
-    void coucherAvantMinuit() {
+    void coucherAvantMinuitDoitDonnerLaBonneDuree() {
         LocalDateTime coucher = LocalDateTime.of(2026, 12, 21, 23, 30);
         LocalDateTime lever = LocalDateTime.of(2026, 12, 22, 7, 0);
 
@@ -20,7 +20,7 @@ class CalculSommeilTest {
     }
 
     @Test
-    void coucherApresMinuit(){
+    void coucherApresMinuitDoitDonnerLaBonneDuree(){
         LocalDateTime coucher = LocalDateTime.of(2026, 12, 22, 1, 0);
         LocalDateTime lever = LocalDateTime.of(2026, 12, 22, 8, 0);
 

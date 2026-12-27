@@ -18,11 +18,10 @@ public class UtilisateurService {
     }
 
     public Utilisateur creerCompte(String pseudo, LocalDate dateNaissance, String motDePasse) {
-        //  si le pseudo existe déjà, lève une IllegalArgumentException
         Optional<Utilisateur> utilisateur =  utilisateurs.findUtilisateurByPseudo(pseudo);
 
         if(utilisateur.isPresent()){
-            throw new  IllegalArgumentException("Ce pseudo est déjà utilisé pour un autre compte");
+            throw new  PseudoDejaPrisException();
         }
 
         String motDePasseHashe = encodeur.encode(motDePasse);

@@ -23,4 +23,9 @@ public class GestionErreurs {
                 .collect(Collectors.joining(". "));
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, messages);
     }
+
+    @ExceptionHandler(PseudoDejaPrisException.class)
+    public ProblemDetail pseudoDejaPris(PseudoDejaPrisException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
 }
