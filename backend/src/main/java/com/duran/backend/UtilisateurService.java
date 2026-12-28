@@ -29,4 +29,23 @@ public class UtilisateurService {
         
         return  utilisateurCree;
     }
+
+    public Utilisateur verifierConnexion(String pseudo, String motDePasse) {
+        // 1. cherche l'utilisateur par son pseudo
+        // 2. s'il n'existe pas, lance ConnexionRefuseeException
+        // 3. si le mot de passe ne correspond pas, lance la même exception
+        // 4. sinon, renvoie l'utilisateur
+
+        Optional<Utilisateur> utilisateur =  utilisateurs.findUtilisateurByPseudo(pseudo);
+        if(utilisateur.isEmpty()){
+            throw new ConnexionRefuseeException();
+        }
+
+        boolean leMotDePasseEstIncorrecte = !encodeur.matches(motDePasse, utilisateur.get().getMotDePasseHache());
+        if(leMotDePasseEstIncorrecte){
+            throw new ConnexionRefuseeException();
+        }
+
+        return  utilisateur.get();
+    }
 }

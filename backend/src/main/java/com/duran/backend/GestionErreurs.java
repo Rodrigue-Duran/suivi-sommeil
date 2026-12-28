@@ -28,4 +28,9 @@ public class GestionErreurs {
     public ProblemDetail pseudoDejaPris(PseudoDejaPrisException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
+
+    @ExceptionHandler(ConnexionRefuseeException.class)  // 401 => je ne sais pas qui tu es
+    public ProblemDetail connexionRefusee(ConnexionRefuseeException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
+    }
 }
