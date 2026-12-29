@@ -2,6 +2,7 @@ package com.duran.backend;
 
 import java.time.LocalDate;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -45,8 +46,7 @@ class ConnexionControllerTest {
                 .andExpect(jsonPath("$.pseudo").value("testeur"));
     }
 
-    // à toi : mauvaisMotDePasseRefuse
-    // à toi : pseudoInconnuRefuse
+
 
     @Test
     void mauvaisMotDePasseRefuse() throws Exception{
@@ -70,16 +70,23 @@ class ConnexionControllerTest {
                 .andExpect(jsonPath("$.detail").value("Pseudo ou mot de passe incorrect"));
     }
 
-    @Test
-    void voirSesNuitsAvecConnexionAccepte() throws Exception {
-        // 1. Connecte testeur avec le bon mot de passe,
-        //    et récupère sa session
+    private MockHttpSession connecterTesteur() throws Exception {
         MockHttpSession session = (MockHttpSession) mockMvc
                 .perform(post("/api/connexion").contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"pseudo":"testeur", "motDePasse":"secret123"}
                         """))
+                .andExpect(status().isOk())
                 .andReturn().getRequest().getSession();
+
+        return  session;
+    }
+
+    @Test
+    void voirSesNuitsAvecConnexionAccepte() throws Exception {
+        // 1. Connecte testeur avec le bon mot de passe,
+        //    et récupère sa session
+        MockHttpSession session = connecterTesteur();
 
         // 2. Demande /api/nuits avec cette session
         mockMvc.perform( get("/api/nuits").session(session) )
@@ -87,5 +94,37 @@ class ConnexionControllerTest {
         // 3. Vérifie le code 404
     }
 
+    @Test
+    void demanderUneDeconnexionApresUneConnexionEstAccepte() throws Exception{
+          // 1. Connecte testeur avec le bon mot de passe,
+        //    et récupère sa session
+        MockHttpSession session = connecterTesteur();
+
+        mockMvc.perform( delete("/api/connexion").session(session) )
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void demanderUneDeconnexionSansEtreConnecteEstRefuse() throws Exception{
+
+        mockMvc.perform( delete("/api/connexion"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void voirSesNuitsApresUneConnexionPuisDeconnexionRefuse() throws Exception{
+         // 1. Connecte testeur avec le bon mot de passe,
+        //    et récupère sa session
+        MockHttpSession session = connecterTesteur();
+
+        mockMvc.perform( delete("/api/connexion").session(session) )
+                .andExpect(status().isNoContent());
+
+        // 2. Demande /api/nuits avec cette session
+        mockMvc.perform( get("/api/nuits").session(session) )
+                .andExpect(status().isUnauthorized());
+        // 3. Vérifie le code 401
+
+    }
 
 }

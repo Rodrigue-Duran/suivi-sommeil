@@ -4,6 +4,7 @@
 |---|---|---|
 | Créer un compte | POST | `/api/utilisateurs` |
 | Se connecter | POST | `/api/connexion` |
+| Se déconnecter | DELETE | `DELETE /api/connexion` |
 | Enregistrer une nuit | POST | `/api/nuits` |
 | Voir ses nuits sur une période | GET | `/api/nuits?debut=...&fin=...` |
 | Corriger une nuit | PUT | `/api/nuits/{id}` |
