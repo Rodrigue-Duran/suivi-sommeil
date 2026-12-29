@@ -8,6 +8,12 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+
+/**
+ * 
+ * GestionErreurs: Represente qui attrape et gère des types definit d'exception pouvant survenir dans les controllers
+ * return une requete http avec un status et un message adequat selon lexception qui est attrapé.
+ */
 @RestControllerAdvice
 public class GestionErreurs {
 
