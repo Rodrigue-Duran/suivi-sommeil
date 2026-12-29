@@ -1,8 +1,10 @@
-package com.duran.backend;
+package com.duran.backend.nuit;
 
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+
+import com.duran.backend.utilisateur.Utilisateur;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

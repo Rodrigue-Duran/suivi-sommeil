@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 public class ConnexionRefuseeException extends RuntimeException {
 

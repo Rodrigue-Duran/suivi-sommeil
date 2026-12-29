@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

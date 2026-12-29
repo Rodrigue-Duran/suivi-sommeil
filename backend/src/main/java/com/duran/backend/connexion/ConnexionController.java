@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 import java.util.List;
 
@@ -13,6 +13,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.duran.backend.utilisateur.ProfilUtilisateur;
+import com.duran.backend.utilisateur.Utilisateur;
+import com.duran.backend.utilisateur.UtilisateurService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

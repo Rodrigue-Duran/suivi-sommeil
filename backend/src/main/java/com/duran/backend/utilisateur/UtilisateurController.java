@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.utilisateur;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;

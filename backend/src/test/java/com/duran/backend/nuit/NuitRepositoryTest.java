@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.nuit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -12,6 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.duran.backend.utilisateur.Utilisateur;
+import com.duran.backend.utilisateur.UtilisateurRepository;
 
 @SpringBootTest
 @Transactional  // pour annuler les insertions faites dans la base de données apres les tests

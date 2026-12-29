@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.erreur;
 
 import java.util.stream.Collectors;
 
@@ -7,6 +7,11 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.duran.backend.connexion.ConnexionRefuseeException;
+import com.duran.backend.nuit.NuitDejaEnregistreeException;
+import com.duran.backend.utilisateur.PseudoDejaPrisException;
+import com.duran.backend.utilisateur.UtilisateurAbsentException;
 
 
 /**

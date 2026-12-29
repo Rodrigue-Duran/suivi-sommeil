@@ -1,10 +1,12 @@
-package com.duran.backend;
+package com.duran.backend.utilisateur;
 
 import java.time.LocalDate;
 import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.duran.backend.connexion.ConnexionRefuseeException;
 
 @Service
 public class UtilisateurService {

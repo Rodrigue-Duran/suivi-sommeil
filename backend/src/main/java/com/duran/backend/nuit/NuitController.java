@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.nuit;
 
 import java.util.List;
 

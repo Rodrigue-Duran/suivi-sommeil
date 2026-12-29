@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 import java.time.LocalDate;
 
@@ -18,6 +18,8 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
 import org.springframework.transaction.annotation.Transactional;
+
+import com.duran.backend.utilisateur.UtilisateurService;
 
 @SpringBootTest
 @AutoConfigureMockMvc

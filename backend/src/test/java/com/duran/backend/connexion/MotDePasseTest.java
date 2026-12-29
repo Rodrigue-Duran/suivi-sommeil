@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;

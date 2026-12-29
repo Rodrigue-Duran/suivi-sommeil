@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.connexion;
 
 import jakarta.validation.constraints.NotBlank;
 

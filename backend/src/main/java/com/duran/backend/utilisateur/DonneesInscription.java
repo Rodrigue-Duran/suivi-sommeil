@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.utilisateur;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;

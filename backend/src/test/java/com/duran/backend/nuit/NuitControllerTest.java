@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.nuit;
 
 import java.time.LocalDate;
 
@@ -11,6 +11,8 @@ import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.duran.backend.utilisateur.UtilisateurService;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;

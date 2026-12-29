@@ -1,4 +1,4 @@
-package com.duran.backend;
+package com.duran.backend.utilisateur;
 
 public class PseudoDejaPrisException extends RuntimeException {
 

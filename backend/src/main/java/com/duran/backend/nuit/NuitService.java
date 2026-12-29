@@ -1,9 +1,13 @@
-package com.duran.backend;
+package com.duran.backend.nuit;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import com.duran.backend.utilisateur.Utilisateur;
+import com.duran.backend.utilisateur.UtilisateurAbsentException;
+import com.duran.backend.utilisateur.UtilisateurRepository;
 
 
 @Service
