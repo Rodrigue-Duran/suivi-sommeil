@@ -59,5 +59,14 @@ public class Nuit {
         return CalculSommeil.calculerDuree(coucher, lever);
     }
 
+    /**
+     * 
+     * @return les données d'une nuit sans exposer d'informations sur l'utilisateur
+     *      id nuit, debut, fin, duree en minutes
+     */
+    public ProfilNuit toProfil(){
+        return  new ProfilNuit(id, coucher, lever, getDuree().toMinutes());
+    }
+
 
 }

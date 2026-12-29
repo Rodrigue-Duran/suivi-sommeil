@@ -90,8 +90,8 @@ class ConnexionControllerTest {
 
         // 2. Demande /api/nuits avec cette session
         mockMvc.perform( get("/api/nuits").session(session) )
-                .andExpect(status().isNotFound());
-        // 3. Vérifie le code 404
+                .andExpect(status().isOk());
+        // 3. Vérifie le code 200
     }
 
     @Test

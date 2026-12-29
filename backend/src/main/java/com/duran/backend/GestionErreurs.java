@@ -22,7 +22,7 @@ public class GestionErreurs {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ExceptionHandler(MethodArgumentNotValidException.class)    // 400 ta demande est mal rempli
     public ProblemDetail champsIncorrects(MethodArgumentNotValidException e) {
         String messages = e.getBindingResult().getFieldErrors().stream()
                 .map(erreur -> erreur.getDefaultMessage())
@@ -30,7 +30,7 @@ public class GestionErreurs {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, messages);
     }
 
-    @ExceptionHandler(PseudoDejaPrisException.class)
+    @ExceptionHandler(PseudoDejaPrisException.class)        // 409 => la demande est correcte mais elle entre en confit avec ce qui exisre deja 
     public ProblemDetail pseudoDejaPris(PseudoDejaPrisException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
@@ -39,4 +39,17 @@ public class GestionErreurs {
     public ProblemDetail connexionRefusee(ConnexionRefuseeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
     }
+
+    
+    @ExceptionHandler(NuitDejaEnregistreeException.class)  // 409 => la demande est correcte mais elle entre en confit avec ce qui exisre deja 
+    public ProblemDetail nuitDejaEnregistree(NuitDejaEnregistreeException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(UtilisateurAbsentException.class)  // 401 => on ne sait plus qui fait la demande
+    public ProblemDetail utilisateurAbsent(UtilisateurAbsentException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
+    }
+
+
 }
