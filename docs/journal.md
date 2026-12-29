@@ -44,3 +44,17 @@ Filtres de sécurité → controller → service → repository → base.
 ### Une date « future » qui ne le restera pas
 - **Problème :** `2027-01-01` sera bientôt dans le passé, et le test échouerait tout seul.
 - **Solution :** une date très lointaine, `2999-01-01`.
+
+### Deux méthodes sur la même route
+- **Problème :** `Ambiguous mapping` au démarrage.
+- **Cause :** l'ancienne et la nouvelle méthode `seConnecter` avaient la même route.
+- **Solution :** supprimer l'ancienne.
+
+### Comment marche la session
+1. Le mot de passe est vérifié.
+2. Le serveur crée une session, ou reprend celle qui existe, et change son numéro.
+3. On écrit sur une fiche qui est l'utilisateur.
+4. On range la fiche dans la session.
+5. Le navigateur reçoit le numéro dans un cookie et le renvoie à chaque requête.
+
+Un cookie seul ne suffit pas : si la session est vide, la réponse est 401.

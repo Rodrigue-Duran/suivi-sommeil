@@ -22,6 +22,7 @@ Une application web pour suivre son rythme de sommeil. L'utilisateur saisit chaq
 - [API](docs/api.md)
 - [Choix techniques](docs/decisions.md)
 - [Journal d'apprentissage](docs/journal.md)
+- [Architecture](docs/architecture.md)
 
 ## État du projet
 
