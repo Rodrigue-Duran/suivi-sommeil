@@ -36,21 +36,19 @@ public class NuitControllerTest {
         service.creerCompte("testeur", LocalDate.of(2000, 1, 1), "secret123");
     }
 
-    private MockHttpSession connecterTesteur() throws Exception {
-        MockHttpSession session = (MockHttpSession) mockMvc
+    private MockHttpSession connecter(String pseudo) throws Exception {
+        return (MockHttpSession) mockMvc
                 .perform(post("/api/connexion").contentType(MediaType.APPLICATION_JSON)
                 .content("""
-                        {"pseudo":"testeur", "motDePasse":"secret123"}
-                        """))
+                        {"pseudo":"%s", "motDePasse":"secret123"}
+                        """.formatted(pseudo)))
                 .andExpect(status().isOk())
                 .andReturn().getRequest().getSession();
-
-        return  session;
     }
 
     @Test
     void enregistrerUneNuitAccepte() throws Exception {
-        MockHttpSession session = connecterTesteur();
+        MockHttpSession session = connecter("testeur");
 
         mockMvc.perform(post("/api/nuits").session(session)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -63,22 +61,49 @@ public class NuitControllerTest {
 
     @Test
     void deuxNuitsLeMemeJourRefuse() throws Exception {
-        MockHttpSession session = connecterTesteur();
+        MockHttpSession session = connecter("testeur");
 
-        mockMvc.perform(post("/api/nuits").session(session)
+        mockMvc.perform(post("/api/nuits").session(session)     // enregistrer la premiere nuit pour un jour accepte
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"coucher":"2026-12-28T22:30", "lever":"2026-12-29T06:45"} """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.dureeMinutes").value(495));
 
-        mockMvc.perform(post("/api/nuits").session(session)
+        mockMvc.perform(post("/api/nuits").session(session)             // mais la seconde nuit pour ce même jour est refusee
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"coucher":"2026-12-29T01:00", "lever":"2026-12-29T08:00"} """))
                 .andExpect(status().isConflict());
 
         
+    }
+
+    @Test
+    void paulNeVoitPasLesNuitsDeTesteur() throws Exception {
+        // 1. à toi : crée le compte de paul, mot de passe secret123
+        service.creerCompte("paul", LocalDate.of(2000, 1, 1), "secret123");
+
+        // 2. à toi : connecte testeur, enregistre une nuit, vérifie 201
+        MockHttpSession sessionTesteur = connecter("testeur");
+
+        mockMvc.perform(post("/api/nuits")
+                .session(sessionTesteur)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                                {"coucher":"2026-12-28T22:30", "lever":"2026-12-29T06:45"}
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.dureeMinutes").value(495));
+
+        
+
+        // 3. à toi : connecte paul, demande GET /api/nuits avec SA session,
+        //    puis vérifie 200 et une liste vide
+        MockHttpSession sessionPaul = connecter("paul");
+        mockMvc.perform(get("/api/nuits").session(sessionPaul))
+                        .andExpect(status().isOk())
+                        .andExpect(jsonPath("$").isEmpty());
     }
 
 
