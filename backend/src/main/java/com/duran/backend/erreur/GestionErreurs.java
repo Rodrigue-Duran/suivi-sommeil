@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.duran.backend.connexion.ConnexionRefuseeException;
 import com.duran.backend.nuit.NuitDejaEnregistreeException;
+import com.duran.backend.nuit.NuitIntrouvableException;
 import com.duran.backend.utilisateur.PseudoDejaPrisException;
 import com.duran.backend.utilisateur.UtilisateurAbsentException;
 
@@ -54,6 +55,11 @@ public class GestionErreurs {
     @ExceptionHandler(UtilisateurAbsentException.class)  // 401 => on ne sait plus qui fait la demande
     public ProblemDetail utilisateurAbsent(UtilisateurAbsentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
+    }
+
+    @ExceptionHandler(NuitIntrouvableException.class)  // 401 => on ne sait plus qui fait la demande
+    public ProblemDetail nuitIntrouvable(NuitIntrouvableException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
 

@@ -13,8 +13,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.duran.backend.utilisateur.UtilisateurService;
+import com.jayway.jsonpath.JsonPath;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -81,10 +83,10 @@ public class NuitControllerTest {
 
     @Test
     void paulNeVoitPasLesNuitsDeTesteur() throws Exception {
-        // 1. à toi : crée le compte de paul, mot de passe secret123
+        // 1 crée le compte de paul, mot de passe secret123
         service.creerCompte("paul", LocalDate.of(2000, 1, 1), "secret123");
 
-        // 2. à toi : connecte testeur, enregistre une nuit, vérifie 201
+        // 2  connecte testeur, enregistre une nuit, vérifie 201
         MockHttpSession sessionTesteur = connecter("testeur");
 
         mockMvc.perform(post("/api/nuits")
@@ -98,7 +100,7 @@ public class NuitControllerTest {
 
         
 
-        // 3. à toi : connecte paul, demande GET /api/nuits avec SA session,
+        // 3 connecte paul, demande GET /api/nuits avec SA session,
         //    puis vérifie 200 et une liste vide
         MockHttpSession sessionPaul = connecter("paul");
         mockMvc.perform(get("/api/nuits").session(sessionPaul))
@@ -106,5 +108,49 @@ public class NuitControllerTest {
                         .andExpect(jsonPath("$").isEmpty());
     }
 
+
+    private Integer enregistrerUneNuit(MockHttpSession session) throws Exception {
+        String reponse = mockMvc.perform(post("/api/nuits").session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"2026-12-28T22:30", "lever":"2026-12-29T06:45"}
+                        """))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return JsonPath.read(reponse, "$.id");
+    }
+
+        @Test
+    void supprimerSaNuitAccepte() throws Exception {
+        MockHttpSession session = connecter("testeur");
+        Integer id = enregistrerUneNuit(session);
+
+        mockMvc.perform(delete("/api/nuits/{id}", id).session(session))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/nuits").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
+
+    @Test
+    void paulNePeutPasSupprimerLaNuitDeTesteur() throws Exception {
+        // 1 : crée paul, connecte testeur, enregistre sa nuit
+        // 2 : connecte paul, essaie de supprimer cette nuit, vérifie 404
+        // 3 : avec la session de testeur, vérifie que la nuit est toujours là
+
+        service.creerCompte("paul", LocalDate.of(2000, 1, 1), "secret123");
+        MockHttpSession sessionTesteur  = connecter("testeur");
+        Integer idNuit = enregistrerUneNuit(sessionTesteur);
+
+        MockHttpSession sessionPaul = connecter("paul");
+        mockMvc.perform(delete("/api/nuits/"+idNuit).session(sessionPaul))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(get("/api/nuits").session(sessionTesteur))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isNotEmpty());
+
+    }
 
 }

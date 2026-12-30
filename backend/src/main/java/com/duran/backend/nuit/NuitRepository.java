@@ -2,6 +2,7 @@ package com.duran.backend.nuit;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -13,4 +14,6 @@ public interface NuitRepository extends JpaRepository<Nuit, Long>{
 
     boolean existsByUtilisateurAndLeverGreaterThanEqualAndLeverLessThan(
             Utilisateur utilisateur, LocalDateTime debut, LocalDateTime fin);
+    
+    Optional<Nuit> findByIdAndUtilisateurId(Long idNuit, Long idUtilisateur);
 }

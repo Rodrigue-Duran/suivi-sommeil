@@ -45,4 +45,12 @@ public class NuitService{
         
         return nuits.findNuitByUtilisateurOrderByLever(utilisateur);
     }
+
+    public void supprimerNuit(Long idUtilisateur, Long idNuit) {
+
+        Nuit nuit = nuits.findByIdAndUtilisateurId(idNuit, idUtilisateur)
+                        .orElseThrow(()-> new NuitIntrouvableException() );
+
+        nuits.delete(nuit);
+    }
 }
