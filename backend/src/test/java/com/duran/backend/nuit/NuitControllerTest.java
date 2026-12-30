@@ -17,7 +17,9 @@ import com.jayway.jsonpath.JsonPath;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -151,6 +153,67 @@ public class NuitControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isNotEmpty());
 
+    }
+
+
+    @Test
+    void corrigerLHeureDeSaNuitAccepte() throws Exception {
+        MockHttpSession session = connecter("testeur");
+        Integer id = enregistrerUneNuit(session);
+
+        mockMvc.perform(put("/api/nuits/{id}", id).session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"2026-12-28T22:30", "lever":"2026-12-29T07:00"}
+                        """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.dureeMinutes").value(510));
+    }
+
+    
+    @Test
+    void deplacerSaNuitSurUnJourDejaPrisRefuse() throws Exception {
+        // 1. testeur enregistre sa nuit du 29
+        MockHttpSession session = connecter("testeur");
+        Integer idNuitDu29 = enregistrerUneNuit(session);
+
+        // 2. il enregistre aussi une nuit le 28
+        mockMvc.perform(post("/api/nuits").session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"2026-12-27T22:30", "lever":"2026-12-28T06:45"}
+                        """))
+                .andExpect(status().isCreated());
+
+        // 3. il essaie de déplacer la nuit du 29 sur le 28, déjà pris : 409
+        mockMvc.perform(put("/api/nuits/{id}", idNuitDu29).session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"2026-12-28T07:00", "lever":"2026-12-28T14:00"}
+                        """))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void paulNePeutPasModifierLaNuitDeTesteur() throws Exception {
+        // 1. testeur enregistre sa nuit
+        service.creerCompte("paul", LocalDate.of(2000, 1, 1), "secret123");
+        MockHttpSession sessionTesteur = connecter("testeur");
+        Integer idNuit = enregistrerUneNuit(sessionTesteur);
+
+        // 2. paul essaie de la modifier : 404
+        MockHttpSession sessionPaul = connecter("paul");
+        mockMvc.perform(put("/api/nuits/{id}", idNuit).session(sessionPaul)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"2026-12-28T20:00", "lever":"2026-12-29T10:00"}
+                        """))
+                .andExpect(status().isNotFound());
+
+        // 3. la nuit de testeur n'a pas changé : toujours 495 minutes
+        mockMvc.perform(get("/api/nuits").session(sessionTesteur))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].dureeMinutes").value(495));
     }
 
 }

@@ -10,6 +10,8 @@ import com.duran.backend.utilisateur.UtilisateurAbsentException;
 import com.duran.backend.utilisateur.UtilisateurRepository;
 
 
+
+
 @Service
 public class NuitService{
     private NuitRepository nuits;
@@ -52,5 +54,23 @@ public class NuitService{
                         .orElseThrow(()-> new NuitIntrouvableException() );
 
         nuits.delete(nuit);
+    }
+
+    public Nuit modifierNuit(Long idUtilisateur, Long idNuit, LocalDateTime coucher, LocalDateTime lever) {
+        Nuit nuit = nuits.findByIdAndUtilisateurId(idNuit, idUtilisateur)
+        .orElseThrow(() -> new NuitIntrouvableException());
+
+        LocalDateTime debutDuJour = lever.toLocalDate().atStartOfDay();
+        LocalDateTime debutDuLendemain = debutDuJour.plusDays(1);
+
+        boolean ilExisteUneAutreNuitLeMemeJour = nuits.existsByUtilisateurAndLeverGreaterThanEqualAndLeverLessThanAndIdNot(nuit.getUtilisateur(), debutDuJour, debutDuLendemain, idNuit);
+        if(ilExisteUneAutreNuitLeMemeJour){
+            throw new NuitDejaEnregistreeException();
+        }
+
+        nuit.modifier(coucher, lever);
+        nuits.save(nuit);
+
+        return  nuit;
     }
 }

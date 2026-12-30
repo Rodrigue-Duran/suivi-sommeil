@@ -16,4 +16,7 @@ public interface NuitRepository extends JpaRepository<Nuit, Long>{
             Utilisateur utilisateur, LocalDateTime debut, LocalDateTime fin);
     
     Optional<Nuit> findByIdAndUtilisateurId(Long idNuit, Long idUtilisateur);
+
+    boolean existsByUtilisateurAndLeverGreaterThanEqualAndLeverLessThanAndIdNot(
+        Utilisateur utilisateur, LocalDateTime debut, LocalDateTime fin, Long idNuit);
 }

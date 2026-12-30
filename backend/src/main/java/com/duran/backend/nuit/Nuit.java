@@ -70,5 +70,11 @@ public class Nuit {
         return  new ProfilNuit(id, coucher, lever, getDuree().toMinutes());
     }
 
+    public void modifier(LocalDateTime coucher, LocalDateTime lever) {
+        CalculSommeil.calculerDuree(coucher, lever);
+        this.coucher = coucher;
+        this.lever = lever;
+    }
+
 
 }
