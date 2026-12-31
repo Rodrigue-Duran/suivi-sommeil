@@ -216,4 +216,18 @@ public class NuitControllerTest {
                 .andExpect(jsonPath("$[0].dureeMinutes").value(495));
     }
 
+    @Test
+    void nuitAvantLaNaissanceRefusee() throws Exception {
+        // testeur est né le 2000-01-01 : il ne peut pas se coucher la veille
+        MockHttpSession session = connecter("testeur");
+
+        mockMvc.perform(post("/api/nuits").session(session)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"coucher":"1999-12-31T22:00", "lever":"2000-01-01T06:00"}
+                        """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Cette nuit est avant ta date de naissance"));
+    }
+
 }

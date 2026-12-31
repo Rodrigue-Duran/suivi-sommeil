@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.duran.backend.connexion.ConnexionRefuseeException;
+import com.duran.backend.nuit.NuitAvantNaissanceException;
 import com.duran.backend.nuit.NuitDejaEnregistreeException;
 import com.duran.backend.nuit.NuitIntrouvableException;
 import com.duran.backend.utilisateur.PseudoDejaPrisException;
@@ -60,6 +61,11 @@ public class GestionErreurs {
     @ExceptionHandler(NuitIntrouvableException.class)  // 401 => on ne sait plus qui fait la demande
     public ProblemDetail nuitIntrouvable(NuitIntrouvableException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(NuitAvantNaissanceException.class)  // 400 => la date saisie est impossible
+    public ProblemDetail nuitAvantNaissance(NuitAvantNaissanceException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
 

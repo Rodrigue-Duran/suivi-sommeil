@@ -32,6 +32,7 @@ public class Nuit {
 
     public Nuit(Utilisateur utilisateur, LocalDateTime coucher, LocalDateTime lever){
         CalculSommeil.calculerDuree(coucher, lever); // on verifit les regles d'integrites pour une nuit
+        verifierApresNaissance(utilisateur, coucher);
         this.utilisateur = utilisateur;
         this.coucher = coucher;
         this.lever = lever;
@@ -72,9 +73,14 @@ public class Nuit {
 
     public void modifier(LocalDateTime coucher, LocalDateTime lever) {
         CalculSommeil.calculerDuree(coucher, lever);
+        verifierApresNaissance(this.utilisateur, coucher);
         this.coucher = coucher;
         this.lever = lever;
     }
 
-
+    private static void verifierApresNaissance(Utilisateur utilisateur, LocalDateTime coucher) {
+        if (coucher.toLocalDate().isBefore(utilisateur.getDateNaissance())) {
+            throw new NuitAvantNaissanceException();
+        }
+    }
 }
