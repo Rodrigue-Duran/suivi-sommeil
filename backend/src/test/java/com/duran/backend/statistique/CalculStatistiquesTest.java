@@ -19,4 +19,26 @@ public class CalculStatistiquesTest {
     void sansNuitPasDeMoyenne() {
         assertNull(CalculStatistiques.dureeMoyenne(List.of()));
     }
+
+    @Test
+    void laPlusCourteDeTroisNuits() {
+        assertEquals(420L, CalculStatistiques.dureeLaPlusCourte(List.of(480L, 420L, 450L)));
+    }
+
+    @Test
+    void laPlusLongueDeTroisNuits() {
+        assertEquals(480L, CalculStatistiques.dureeLaPlusLongue(List.of(420L, 480L, 450L)));
+    }
+
+    @Test
+    void laPlusCourteNuitDuneListeVideNexistePas(){
+        assertNull(CalculStatistiques.dureeLaPlusCourte(List.of()));
+    }
+
+    @Test
+    void laPlusLongueNuitDuneListeVideNexistePas(){
+        assertNull(CalculStatistiques.dureeLaPlusLongue(List.of()));
+    }
+
+
 }
